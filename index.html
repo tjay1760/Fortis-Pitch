@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotis International Law Firm | Business Bay, Dubai</title>
+  <meta name="description" content="Fotis International Law Firm — expert legal counsel in Dubai across corporate law, family law, criminal defence, arbitration, IP and real estate. Office 701, Business Bay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens ─────────────────────────────── */
+    :root {
+      --ink:    #0C0C10;
+      --parchment: #F8F5EF;
+      --gold:   #C4973B;
+      --gold-light: #E3BA72;
+      --warm:   #1A1814;
+      --muted:  #6B6660;
+      --rule:   rgba(196,151,59,.25);
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    /* ── Reset ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Utility ─────────────────────────────── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .gold { color: var(--gold); }
+    .rule { width: 48px; height: 1px; background: var(--gold); display: block; }
+
+    /* ── Scroll-reveal ───────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════════════════════
+       NAV
+    ═══════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0;
+      background: rgba(248,245,239,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      transition: box-shadow .3s;
+    }
+    nav .inner {
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1120px; margin: 0 auto; padding: 0 24px;
+    }
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold);
+      color: #fff;
+      font-family: var(--ff-body);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 3px;
+      transition: background .25s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ═══════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--warm);
+      color: var(--parchment);
+      overflow: hidden;
+      padding-top: 72px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 64px 80px 48px;
+    }
+    .hero-eyebrow {
+      font-family: var(--ff-body);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .hero-h1 {
+      font-family: var(--ff-display);
+      font-size: clamp(2.6rem, 4.5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.12;
+      margin-bottom: 24px;
+    }
+    .hero-h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      font-size: .95rem;
+      color: rgba(248,245,239,.65);
+      max-width: 420px;
+      margin-bottom: 44px;
+      line-height: 1.8;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold);
+      color: #fff;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      padding: 15px 32px;
+      border-radius: 3px;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(196,151,59,.5);
+      color: var(--parchment);
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: 3px;
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+    .hero-langs {
+      font-size: .74rem;
+      color: rgba(248,245,239,.45);
+      letter-spacing: .06em;
+    }
+    .hero-langs strong { color: rgba(248,245,239,.7); font-weight: 400; }
+
+    /* Hero right — decorative panel */
+    .hero-right {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.03);
+      border-left: 1px solid rgba(196,151,59,.12);
+      overflow: hidden;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(196,151,59,.06) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(196,151,59,.06) 60px);
+    }
+    .hero-card {
+      position: relative; z-index: 2;
+      background: rgba(248,245,239,.04);
+      border: 1px solid rgba(196,151,59,.2);
+      border-radius: 6px;
+      padding: 44px 36px;
+      max-width: 340px;
+      text-align: center;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card-award {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .hero-card-year {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(248,245,239,.4);
+      margin-bottom: 24px;
+    }
+    .hero-card hr { border: none; border-top: 1px solid var(--rule); margin-bottom: 24px; }
+    .hero-card-stat { margin-bottom: 16px; }
+    .hero-card-stat .num {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .hero-card-stat .label {
+      font-size: .71rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(248,245,239,.45);
+      margin-top: 4px;
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT / STORY
+    ═══════════════════════════════════════════ */
+    #about {
+      padding: 120px 0;
+      background: var(--parchment);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .section-label {
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .section-h2 em { font-style: italic; }
+    .about-body p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: .95rem;
+    }
+    .about-pillars { margin-top: 40px; }
+    .pillar {
+      padding: 24px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .pillar:last-child { border-bottom: 1px solid var(--rule); }
+    .pillar-title {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .pillar p { font-size: .88rem; color: var(--muted); }
+
+    /* ═══════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════ */
+    #services {
+      padding: 120px 0;
+      background: var(--warm);
+      color: var(--parchment);
+    }
+    #services .section-label { color: var(--gold); }
+    #services .section-h2 { color: var(--parchment); }
+    .services-intro {
+      font-size: .95rem;
+      color: rgba(248,245,239,.6);
+      max-width: 560px;
+      margin-bottom: 60px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px;
+    }
+    .service-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(196,151,59,.1);
+      padding: 36px 32px;
+      transition: background .25s, border-color .25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      background: rgba(196,151,59,.07);
+      border-color: rgba(196,151,59,.3);
+    }
+    .service-num {
+      font-family: var(--ff-display);
+      font-size: .75rem;
+      color: var(--gold);
+      letter-spacing: .12em;
+      margin-bottom: 16px;
+    }
+    .service-title {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--parchment);
+      margin-bottom: 10px;
+    }
+    .service-desc {
+      font-size: .85rem;
+      color: rgba(248,245,239,.5);
+      line-height: 1.75;
+    }
+
+    /* ═══════════════════════════════════════════
+       SOCIAL PROOF
+    ═══════════════════════════════════════════ */
+    #proof {
+      padding: 120px 0;
+      background: var(--parchment);
+    }
+    .proof-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .proof-header .section-label { display: inline-block; }
+    .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 12px; }
+    .proof-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .proof-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 6px;
+      padding: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.04);
+    }
+    .proof-quote {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .proof-src {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .proof-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 64px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .proof-stat {
+      padding: 36px 24px;
+      text-align: center;
+      border-right: 1px solid var(--rule);
+    }
+    .proof-stat:last-child { border-right: none; }
+    .proof-stat .big {
+      font-family: var(--ff-display);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .proof-stat .small {
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT / HOURS / MAP
+    ═══════════════════════════════════════════ */
+    #contact {
+      padding: 120px 0;
+      background: var(--ink);
+      color: var(--parchment);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    #contact .section-h2 { color: var(--parchment); }
+    #contact .section-label { color: var(--gold); }
+    .contact-sub {
+      font-size: .92rem;
+      color: rgba(248,245,239,.55);
+      margin-bottom: 40px;
+      max-width: 420px;
+    }
+    .contact-details { margin-bottom: 36px; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 20px;
+      font-size: .9rem;
+    }
+    .contact-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(196,151,59,.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      font-size: .9rem;
+    }
+    .contact-item-body a { color: var(--gold-light); transition: color .2s; }
+    .contact-item-body a:hover { color: var(--gold); }
+    .contact-item-label {
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(248,245,239,.35);
+      margin-bottom: 2px;
+    }
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(196,151,59,.4);
+      color: var(--gold-light);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 3px;
+      transition: border-color .25s, color .25s;
+      margin-bottom: 40px;
+    }
+    .map-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid rgba(196,151,59,.1); }
+    .hours-table td {
+      padding: 10px 0;
+      font-size: .88rem;
+      color: rgba(248,245,239,.65);
+    }
+    .hours-table td:last-child { text-align: right; color: rgba(248,245,239,.45); }
+    .hours-table tr.today td { color: var(--gold-light); }
+
+    /* Contact form side */
+    .contact-form-wrap {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(196,151,59,.15);
+      border-radius: 6px;
+      padding: 44px 40px;
+    }
+    .contact-form-wrap h3 {
+      font-family: var(--ff-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+    .contact-form-wrap p {
+      font-size: .85rem;
+      color: rgba(248,245,239,.45);
+      margin-bottom: 32px;
+    }
+    .form-row { margin-bottom: 18px; }
+    .form-row label {
+      display: block;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(248,245,239,.45);
+      margin-bottom: 8px;
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      width: 100%;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(196,151,59,.2);
+      border-radius: 3px;
+      padding: 12px 16px;
+      color: var(--parchment);
+      font-family: var(--ff-body);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .25s;
+    }
+    .form-row input::placeholder,
+    .form-row textarea::placeholder { color: rgba(248,245,239,.25); }
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus { border-color: var(--gold); }
+    .form-row select option { background: var(--ink); }
+    .form-row textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      width: 100%;
+      background: var(--gold);
+      color: #fff;
+      font-family: var(--ff-body);
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 15px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background .25s, transform .2s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════════
+       FINAL CTA STRIP
+    ═══════════════════════════════════════════ */
+    #cta-strip {
+      padding: 80px 0;
+      background: var(--gold);
+      text-align: center;
+    }
+    #cta-strip h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    #cta-strip h2 em { font-style: italic; }
+    #cta-strip p {
+      font-size: .9rem;
+      color: rgba(255,255,255,.75);
+      margin-bottom: 32px;
+    }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #fff;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      border-radius: 3px;
+      transition: background .25s, transform .2s;
+    }
+    .btn-white:hover { background: rgba(255,255,255,.9); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background: var(--warm);
+      color: rgba(248,245,239,.45);
+      padding: 48px 0 32px;
+      font-size: .82rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-logo {
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(248,245,239,.7);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(196,151,59,.1);
+      margin-top: 32px;
+      padding-top: 24px;
+      text-align: center;
+      font-size: .75rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 24px 48px; }
+      .hero-right { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .proof-stats { grid-template-columns: 1fr; }
+      .proof-stat { border-right: none; border-bottom: 1px solid var(--rule); }
+      .proof-stat:last-child { border-bottom: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .hero-h1 { font-size: 2.4rem; }
+      #contact { padding: 80px 0; }
+    }
+
+    /* ═══════════════════════════════════════════
+       WHATSAPP FLOAT
+    ═══════════════════════════════════════════ */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      width: 52px; height: 52px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .25s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 26px; height: 26px; fill: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="inner">
+      <div class="nav-logo">FOTIS <span>INTERNATIONAL</span></div>
+      <a class="nav-cta" href="tel:+971561298984">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-2.93-8.25A2 2 0 0 1 4.63 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <span class="hero-eyebrow">Advocates &amp; Legal Consultants · Dubai</span>
+      <h1 class="hero-h1">
+        Expert legal counsel<br />for <em>complex matters</em><br />across the UAE
+      </h1>
+      <p class="hero-sub">
+        Fotis International bridges the gap between what clients need and what lawyers deliver — with a multilingual team, DIFC-qualified advocates, and a proven track record across four jurisdictions.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="tel:+971561298984">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.6 19a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-2.93-8.25A2 2 0 0 1 4.63 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +971 56 129 8984
+        </a>
+        <a class="btn-ghost" href="mailto:corporate@fotislaw.com">Email Us</a>
+      </div>
+      <p class="hero-langs">
+        <strong>Languages:</strong> English · العربية · हिन्दी · اردو · Русский · Français
+      </p>
+    </div>
+    <div class="hero-right">
+      <div class="hero-pattern"></div>
+      <div class="hero-card">
+        <p class="hero-card-award">"Corporate Law Firm of the Year"</p>
+        <p class="hero-card-year">Corporate Livewire Awards · 2019</p>
+        <hr />
+        <div class="hero-card-stat">
+          <div class="num">4+</div>
+          <div class="label">Jurisdictions Served</div>
+        </div>
+        <div class="hero-card-stat">
+          <div class="num">6</div>
+          <div class="label">Languages Spoken</div>
+        </div>
+        <div class="hero-card-stat">
+          <div class="num">DIFC</div>
+          <div class="label">Qualified Advocates</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-h2">Built to bridge the gap between <em>requirements</em> and <em>results</em></h2>
+          <p>Fotis International Law Firm was established with a single conviction: that too many clients leave legal consultations with advice that doesn't translate into outcomes. We built a different kind of firm — one where every lawyer is both a legal strategist and a commercially-minded partner.</p>
+          <p>Based in Business Bay, Dubai, our team of multilingual advocates serves individuals, businesses, and multinational corporations across the UAE and beyond. We think out of the box — because the law, much like art, rewards those who approach it creatively.</p>
+          <p>From corporate restructuring and cross-border arbitration to sensitive family matters and criminal defence, we offer bespoke, precision counsel from a team recognised for its exceptionally high success rate in contentious matters.</p>
+        </div>
+        <div class="about-pillars reveal">
+          <p class="section-label">What Sets Us Apart</p>
+          <div class="pillar">
+            <p class="pillar-title">Multilingual Representation</p>
+            <p>Our team speaks English, Arabic, Hindi, Urdu, Russian, and French — so language is never a barrier to justice.</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-title">DIFC-Qualified Advocates</p>
+            <p>Full rights of audience before Dubai Courts, DIFC Courts, and ADGM Courts — we know every jurisdiction our clients operate in.</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-title">Global Network, Local Depth</p>
+            <p>Operating across four jurisdictions with a global network of legal partners, while staying rooted in deep UAE law expertise.</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-title">Award-Winning Track Record</p>
+            <p>Recognised as Corporate Law Firm of the Year at the Corporate Livewire Awards, with a reputation built case by case.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label reveal">Practice Areas</p>
+      <h2 class="section-h2 reveal">Every discipline your<br /><em>legal matter demands</em></h2>
+      <p class="services-intro reveal">We specialise across seven core practice areas, each led by advocates with subject-matter expertise — not generalists pulled in every direction.</p>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <p class="service-num">01</p>
+          <p class="service-title">Corporate &amp; Commercial Law</p>
+          <p class="service-desc">Company formation, M&amp;A, shareholder agreements, contract review, regulatory compliance, and corporate restructuring across UAE jurisdictions.</p>
+        </div>
+        <div class="service-card reveal">
+          <p class="service-num">02</p>
+          <p class="service-title">Civil Litigation</p>
+          <p class="service-desc">Representation before all UAE courts in commercial disputes, debt recovery, breach of contract, and multi-party litigation matters.</p>
+        </div>
+        <div class="service-card reveal">
+          <p class="service-num">03</p>
+          <p class="service-title">Family Law &amp; Divorce</p>
+          <p class="service-desc">Divorce proceedings, child custody and maintenance, asset division, domestic violence, wills, and cross-border inheritance for all nationalities.</p>
+        </div>
+        <div class="service-card reveal">
+          <p class="service-num">04</p>
+          <p class="service-title">Criminal Defence</p>
+          <p class="service-desc">Representation in criminal matters including fraud, cybercrime, drug-related offences, bounced cheques, deportation defence, and bail applications.</p>
+        </div>
+        <div class="service-card reveal">
+          <p class="service-num">05</p>
+          <p class="service-title">Commercial Arbitration</p>
+          <p class="service-desc">DIAC and ICC arbitration, enforcement of international awards, and alternative dispute resolution tailored for complex cross-border disputes.</p>
+        </div>
+        <div class="service-card reveal">
+          <p class="service-num">06</p>
+          <p class="service-title">Intellectual Property</p>
+          <p class="service-desc">Trademark registration in the UAE, patent filing, IP audits, infringement claims, copyright registration, and brand enforcement.</p>
+        </div>
+        <div class="service-card reveal">
+          <p class="service-num">07</p>
+          <p class="service-title">Real Estate Law</p>
+          <p class="service-desc">Property acquisitions and sales, off-plan disputes, DLD compliance, lease agreements, rental disputes, and escrow arrangements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section id="proof">
+    <div class="container">
+      <div class="proof-header reveal">
+        <p class="section-label">Client Feedback</p>
+        <div class="stars">★★★★★</div>
+        <h2 class="section-h2" style="font-size:2rem">Customers consistently rate Fotis International<br /><em>for responsiveness, clarity &amp; outcomes</em></h2>
+      </div>
+      <div class="proof-cards">
+        <div class="proof-card reveal">
+          <p class="proof-quote">"The team's hands-on approach and quick responsiveness made all the difference. They treated my case as a partner would — not just another file."</p>
+          <p class="proof-src">⭐⭐⭐⭐⭐ &nbsp;·&nbsp; Verified Client · GoodFirms</p>
+        </div>
+        <div class="proof-card reveal">
+          <p class="proof-quote">"Their deep knowledge of UAE law combined with fluency in multiple languages meant I never had to worry about something being lost in translation."</p>
+          <p class="proof-src">⭐⭐⭐⭐⭐ &nbsp;·&nbsp; Verified Client · Dubai</p>
+        </div>
+        <div class="proof-card reveal">
+          <p class="proof-quote">"I was impressed by how creatively they approached a complex corporate matter. They found angles other firms didn't even consider."</p>
+          <p class="proof-src">⭐⭐⭐⭐⭐ &nbsp;·&nbsp; Verified Client · Dubai</p>
+        </div>
+      </div>
+      <div class="proof-stats reveal">
+        <div class="proof-stat">
+          <div class="big">4+</div>
+          <div class="small">International Jurisdictions</div>
+        </div>
+        <div class="proof-stat">
+          <div class="big">6</div>
+          <div class="small">Languages Spoken</div>
+        </div>
+        <div class="proof-stat">
+          <div class="big">2019</div>
+          <div class="small">Corporate Law Firm of the Year</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-label">Location &amp; Hours</p>
+          <h2 class="section-h2">Visit us in<br /><em>Business Bay</em></h2>
+          <p class="contact-sub">Walk-in and virtual consultations available. Our team is here to listen before advising — no hidden agendas, no rushed answers.</p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div class="contact-item-body">
+                <p class="contact-item-label">Address</p>
+                <p>Office 701, One by Omniyat Tower<br />Al Mustaqbal Street, Business Bay<br />Dubai, UAE</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div class="contact-item-body">
+                <p class="contact-item-label">Phone</p>
+                <a href="tel:+971561298984">+971 56 129 8984</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div class="contact-item-body">
+                <p class="contact-item-label">Email</p>
+                <a href="mailto:corporate@fotislaw.com">corporate@fotislaw.com</a>
+              </div>
+            </div>
+          </div>
+
+          <a class="map-btn" href="https://maps.google.com/?q=One+by+Omniyat,+Business+Bay,+Dubai" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Open in Google Maps
+          </a>
+
+          <table class="hours-table">
+            <tr><td>Monday – Friday</td><td>9:00 AM – 7:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM – 4:00 PM</td></tr>
+            <tr><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-form-wrap">
+            <h3>Book a Consultation</h3>
+            <p>Tell us briefly about your matter and we'll be in touch within one business day.</p>
+            <div class="form-row">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name" />
+            </div>
+            <div class="form-row">
+              <label>Email Address</label>
+              <input type="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-row">
+              <label>Practice Area</label>
+              <select>
+                <option value="">Select a practice area</option>
+                <option>Corporate &amp; Commercial Law</option>
+                <option>Civil Litigation</option>
+                <option>Family Law &amp; Divorce</option>
+                <option>Criminal Defence</option>
+                <option>Commercial Arbitration</option>
+                <option>Intellectual Property</option>
+                <option>Real Estate Law</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Brief Summary</label>
+              <textarea placeholder="Outline your legal matter in a few sentences…"></textarea>
+            </div>
+            <button class="btn-submit" onclick="alert('Thank you. This is a demo — in production this would submit to the firm.')">
+              Request Consultation →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA STRIP -->
+  <section id="cta-strip">
+    <div class="container reveal">
+      <h2>Ready to <em>resolve</em> your legal matter?</h2>
+      <p>Speak with a Fotis International advocate today — no obligations, just clarity.</p>
+      <a class="btn-white" href="tel:+971561298984">Call +971 56 129 8984</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">FOTIS <span>INTERNATIONAL</span> LAW FIRM</div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="mailto:corporate@fotislaw.com">Email</a>
+        </div>
+        <div>
+          <a href="https://facebook.com/fotislawfirm" target="_blank" rel="noopener" style="margin-right:12px">Facebook</a>
+          <a href="https://twitter.com/fotislaw" target="_blank" rel="noopener">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Office 701, One by Omniyat Tower, Business Bay, Dubai, UAE &nbsp;·&nbsp; corporate@fotislaw.com &nbsp;·&nbsp; Licensed by the Government of Dubai Legal Affairs Department
+        <br /><br />
+        © 2025 Fotis International Law Firm. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a class="wa-float" href="https://wa.me/971561298984?text=Hello,%20I%20found%20Fotis%20International%20online%20and%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- SCROLL REVEAL -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
